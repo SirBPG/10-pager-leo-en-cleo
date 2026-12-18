@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10-pager Leo &amp; Cleo · Brent Gils</title>
+<meta name="claude:search" content="Interactieve 10-pager over Leo &amp; Cleo, twee AI-gidsen in een Chrome-extensie voor de VPRO en 3voor12. Tien scrollende hoofdstukken volgens Understand, Create en Deliver, met de iteraties van personages en huisstijl, flipkaarten, een chatdemo, een emotiecurve en de rol van ieder teamlid. Een scrollytelling-rapport in VPRO-oranje, Ink en roze.">
+<link rel="icon" href="assets/logo/leo-cleo-extensie-icoon.svg">
+<style>
+/* Montserrat is de vastgelegde vervanger van Simplistic Sans (brand guidelines) */
+/* ignore-value overused-font montserrat */
+@font-face{font-family:"Montserrat";src:url("assets/fonts/Montserrat-VF.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --orange:#FF5500;--lorange:#FF9933;--pink:#FF99CC;--white:#FFFFFF;--jerboa:#EEEEEE;--ink:#0B1626;
+  --ink2:#16233a;--muted:rgba(11,22,38,.7);--mutedw:rgba(255,255,255,.72);
+  --font:"Montserrat",system-ui,sans-serif;color-scheme:light;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--ink);color:var(--ink);font:15.5px/1.6 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lorange);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.08}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+
+/* markering: oranje blok dat inschuift */
+.hl{--hb:var(--orange);--hc:var(--ink);color:var(--hc);padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  background-image:linear-gradient(var(--hb),var(--hb));background-repeat:no-repeat;background-size:0% 100%;transition:background-size .9s .35s var(--ease)}
+.in .hl,.hl.in,.cover .hl{background-size:100% 100%}
+.s-orange .hl,.s-pink .hl{--hb:var(--ink);--hc:#fff}
+
+/* ---------- bovenbalk ---------- */
+.top{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:12px;padding:10px clamp(14px,3vw,28px);color:#fff;transition:background .3s}
+.top.solid{background:rgba(11,22,38,.92);backdrop-filter:blur(10px)}
+.top img{width:48px;height:auto}
+.top .t{font-weight:700;font-size:14px}
+.top .menu{margin-left:auto;display:flex;align-items:center;gap:10px;min-height:40px;padding:0 16px;border:0;border-radius:40px;background:var(--orange);color:var(--ink);font-weight:700;font-size:14px;transition:transform .2s}
+.top .menu:hover{transform:scale(1.05)}
+.top .menu i{display:block;width:14px;height:2px;background:var(--ink);box-shadow:0 5px 0 var(--ink),0 -5px 0 var(--ink)}
+
+/* ---------- menu ---------- */
+.nav{position:fixed;inset:0;z-index:60;background:var(--orange);color:var(--ink);padding:80px clamp(18px,5vw,60px) 40px;overflow:auto;transform:translateY(-102%);transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.nav.open{transform:none}
+.nav .close{position:absolute;top:12px;right:clamp(14px,3vw,28px);min-height:40px;padding:0 16px;border:0;border-radius:40px;background:var(--ink);color:#fff;font-weight:700}
+.nav .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:1120px;margin:0 auto}
+.nav h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.nav a{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-top:2px solid rgba(11,22,38,.18);text-decoration:none;font-weight:700;font-size:clamp(18px,2vw,24px);line-height:1.2;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s,color .2s}
+.nav.open a{opacity:1;transform:none}
+.nav a small{font-size:13px;opacity:.65;min-width:2ch}
+.nav a:hover{color:#fff}
+@media(max-width:800px){.nav .cols{grid-template-columns:1fr}}
+
+/* ---------- voortgangsbalk ---------- */
+.prog{position:fixed;left:50%;bottom:12px;z-index:45;transform:translateX(-50%);width:min(640px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:8px 14px 8px 16px;border-radius:60px;background:var(--ink);color:#fff;box-shadow:0 14px 40px rgba(11,22,38,.35);border:1px solid rgba(255,255,255,.12)}
+.prog .lab{flex:none;width:12em;font-size:12px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog .lab b{display:block;color:var(--lorange);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.track{position:relative;flex:1;height:40px}
+.track .rail{position:absolute;left:0;right:0;top:19px;height:2px;background:rgba(255,255,255,.2)}
+.track .fill{position:absolute;left:0;top:19px;height:2px;background:var(--orange);width:0}
+.track button{position:absolute;top:10px;width:20px;height:20px;margin-left:-10px;border:0;padding:0;background:none}
+.track button::after{content:"";position:absolute;left:6px;top:6px;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45);transition:transform .2s}
+.track button:hover::after{transform:scale(1.6)}
+.track button.on::after{background:var(--orange)}
+.track .car{position:absolute;top:5px;width:30px;height:30px;margin-left:-15px;pointer-events:none;transition:left .15s linear}
+.track .car img{width:30px;height:30px}
+@media(max-width:600px){.prog .lab{width:7em}.prog{gap:8px;padding-left:12px}}
+
+/* ---------- algemene secties ---------- */
+section{position:relative;padding:clamp(72px,9vw,120px) 0 clamp(56px,7vw,96px);overflow:hidden}
+.s-ink{background:var(--ink);color:#fff}
+.s-orange{background:var(--orange);color:var(--ink)}
+.s-pink{background:var(--pink);color:var(--ink)}
+.s-jerboa{background:var(--jerboa);color:var(--ink)}
+.kicker{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.kicker .no{font-variant-numeric:tabular-nums}
+.kicker .no::after{content:"";display:inline-block;width:26px;height:2px;margin:0 0 3px 10px;background:currentColor;vertical-align:middle}
+h2.big{font-size:clamp(32px,4.4vw,62px);max-width:17ch}
+.lead{margin-top:18px;max-width:56ch;font-size:clamp(16px,1.25vw,18.5px);line-height:1.55;font-weight:500}
+.s-ink .lead{color:var(--mutedw)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,22px)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,16px)}
+@media(max-width:900px){.grid3,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+.block{margin-top:clamp(40px,5vw,68px)}
+.h3{font-size:clamp(19px,1.8vw,24px);margin-bottom:14px}
+.quote{font-size:clamp(22px,2.8vw,38px);font-weight:800;line-height:1.3;letter-spacing:-.02em;max-width:22ch}
+.note{margin-top:12px;font-size:12.5px;opacity:.75}
+/* lijnen in plaats van kaarten */
+.lines>div{padding-top:14px;border-top:2px solid rgba(11,22,38,.2)}
+.s-ink .lines>div{border-color:rgba(255,255,255,.2)}
+.lines b{display:block;font-size:17px;line-height:1.25;margin-bottom:6px}
+.lines .n{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--orange);margin-bottom:6px}
+.s-orange .lines .n,.s-pink .lines .n{color:var(--ink)}
+.lines p{font-size:14.5px}
+.s-ink .lines p{color:var(--mutedw)}
+
+/* klik-hint */
+.tapme{display:inline-flex;align-items:center;gap:9px;margin-bottom:14px;padding:6px 13px 6px 10px;border-radius:30px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700}
+.s-ink .tapme{background:var(--orange);color:var(--ink)}
+.tapme i{position:relative;width:10px;height:10px;border-radius:50%;background:var(--orange)}
+.s-ink .tapme i{background:var(--ink)}
+.tapme i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid currentColor;opacity:0;animation:ping 1.8s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.clipin{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+.clipin.in{clip-path:inset(0 0 0 0)}
+
+/* ---------- spoor ---------- */
+.trail{margin-top:clamp(36px,4vw,56px);padding-top:16px;border-top:1px solid rgba(11,22,38,.18)}
+.s-ink .trail{border-color:rgba(255,255,255,.16)}
+.trail .btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.trail .btns span{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-right:4px;opacity:.85}
+.trail button{min-height:36px;padding:0 14px;border-radius:40px;border:1.5px solid currentColor;background:transparent;font-weight:700;font-size:13px;transition:opacity .2s,transform .2s}
+.trail button:hover{opacity:1;transform:translateY(-2px)}
+.trail button::after{content:" +";}
+.trail button[aria-expanded=true]{background:var(--ink);border-color:var(--ink);color:#fff;opacity:1}
+.trail button[aria-expanded=true]::after{content:" −"}
+.s-ink .trail button[aria-expanded=true]{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.trail .panel{display:none;margin-top:12px;max-width:72ch;padding:16px 20px;border-radius:16px;background:rgba(255,255,255,.55);font-size:14.5px}
+.s-ink .trail .panel{background:var(--ink2)}
+.trail .panel.open{display:block;animation:fd .35s ease}
+.trail .panel ul{margin:0;padding-left:1.2em}
+.trail .panel li+li{margin-top:4px}
+
+/* ---------- cover ---------- */
+.cover{min-height:100svh;padding-top:100px;padding-bottom:110px;display:flex;align-items:center;background:var(--ink);color:#fff}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;width:100%}
+.cover .mark{width:clamp(140px,16vw,220px);margin-bottom:28px;animation:blink 6s infinite}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.15)}}
+.cover h1{font-size:clamp(36px,4.8vw,70px)}
+.cover .lead{color:var(--mutedw)}
+.cover .name{margin-top:30px;font-size:clamp(18px,1.6vw,22px);font-weight:800}
+.cover .sub{margin-top:4px;font-size:13px;color:rgba(255,255,255,.5)}
+.duo{position:relative;height:min(64vh,580px)}
+.duo figure{position:absolute;margin:0;width:60%;aspect-ratio:9/14;border-radius:26px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.4);transition:transform .4s var(--ease)}
+.duo figure img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.duo .f1{left:0;top:4%;--r:-5deg;transform:rotate(var(--r)) translateY(var(--py,0))}
+.duo .f2{right:0;bottom:0;--r:4deg;transform:rotate(var(--r)) translateY(var(--py,0))}
+.duo .f1 img,.duo .f2 img{animation:bob 6s ease-in-out infinite}
+.duo .f2 img{animation-delay:-3s}
+.duo figure:hover{--r:0deg;z-index:2}
+.duo figcaption{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:30px;background:var(--ink);color:#fff;font-weight:700;font-size:13px}
+@keyframes bob{50%{transform:scale(1.04) translateY(-6px)}}
+.ucd{margin-top:34px;display:flex;flex-wrap:wrap;gap:8px}
+.ucd a{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:40px;border:1.5px solid rgba(255,255,255,.25);text-decoration:none;font-size:13.5px;font-weight:700;transition:background .25s,border-color .25s,transform .25s}
+.ucd a b{color:var(--lorange)}
+.ucd a:hover{background:var(--orange);border-color:var(--orange);color:var(--ink);transform:translateY(-3px)}
+.ucd a:hover b{color:var(--ink)}
+.scrollcue{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.scrollcue i{width:22px;height:34px;border:2px solid currentColor;border-radius:12px;position:relative}
+.scrollcue i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--orange);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+@media(max-width:900px){.cover .wrap{grid-template-columns:1fr}.duo{height:400px;max-width:420px}.scrollcue{display:none}}
+
+/* ---------- fase-intro met looptekst ---------- */
+.phase{padding:clamp(60px,8vw,110px) 0 0;overflow:hidden}
+.phase .big-word{font-size:clamp(46px,11vw,170px);font-weight:800;letter-spacing:-.04em;line-height:.9;white-space:nowrap;transform:translateX(var(--px,0))}
+.phase p{margin-top:16px;max-width:46ch;font-size:clamp(16px,1.5vw,20px);font-weight:600}
+.marquee{margin-top:clamp(40px,5vw,70px);border-top:2px solid currentColor;border-bottom:2px solid currentColor;overflow:hidden;white-space:nowrap}
+.marquee div{display:inline-block;padding:12px 0;font-weight:800;font-size:clamp(15px,1.4vw,19px);animation:mq 28s linear infinite}
+.marquee span{margin:0 18px}
+.marquee em{font-style:normal;color:var(--orange)}
+.s-orange .marquee em,.s-pink .marquee em{color:#fff}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- 02 doelgroep ---------- */
+.persona{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);align-items:start}
+.sam{position:relative;border-radius:26px;background:var(--ink);color:#fff;padding:26px}
+.sam .who{display:inline-block;padding:4px 11px;border-radius:20px;background:var(--orange);color:var(--ink);font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.sam .row{display:flex;align-items:flex-end;gap:16px;margin-top:14px}
+.sam .age{font-size:clamp(54px,6.5vw,90px);font-weight:800;line-height:.85;color:var(--orange)}
+.sam h3{font-size:28px}
+.sam h3 small{display:block;font-size:13px;font-weight:600;color:var(--mutedw);letter-spacing:0}
+.sam p{margin-top:14px;color:var(--mutedw);font-size:14.5px}
+.sam .bubble{position:relative;margin-top:18px;padding:14px 18px;border-radius:6px 20px 20px 20px;background:#fff;color:var(--ink);font-weight:700;font-size:16.5px;line-height:1.35;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px)}}
+.traits{display:grid;gap:10px}
+.trait{border-radius:18px;background:var(--ink);color:#fff;overflow:hidden;transition:transform .25s}
+.trait:hover{transform:translateX(6px)}
+.trait button{width:100%;display:flex;align-items:center;gap:14px;padding:15px 18px;border:0;background:none;text-align:left;font-weight:700;font-size:16px;line-height:1.3}
+.trait button i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--orange);font-style:normal;font-size:21px;line-height:1;transition:transform .3s}
+.trait.open button i{transform:rotate(45deg)}
+.trait .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.trait.open .more{grid-template-rows:1fr}
+.trait .more>div{overflow:hidden}
+.trait .more p{padding:0 18px 16px 62px;color:var(--mutedw);font-size:14.5px}
+@media(max-width:800px){.persona{grid-template-columns:1fr}}
+
+/* ---------- flipkaarten ---------- */
+.flip{perspective:1400px;min-height:250px;border:0;padding:0;background:none;text-align:left;width:100%;transition:transform .25s}
+.flip:hover{transform:translateY(-5px)}
+.flip .in3{position:relative;height:100%;min-height:250px;transition:transform .7s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.flip.on .in3{transform:rotateY(180deg)}
+.flip.peek .in3{animation:peek 1.4s var(--ease)}
+@keyframes peek{30%{transform:rotateY(-22deg)}60%{transform:rotateY(8deg)}100%{transform:none}}
+.flip .fc,.flip .bc{position:absolute;inset:0;padding:22px;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
+.flip .fc{background:var(--ink2);color:#fff}
+.flip .bc{background:var(--orange);color:var(--ink);transform:rotateY(180deg)}
+.flip .n{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--lorange)}
+.flip .bc .n{color:var(--ink)}
+.flip h3{margin-top:10px;font-size:19px;line-height:1.2}
+.flip p{margin-top:8px;font-size:14px;line-height:1.5}
+.flip .fc p{color:var(--mutedw)}
+.flip .hint{margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;opacity:.85}
+.flip .hint b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--orange);color:var(--ink);font-size:14px;transition:transform .5s}
+.flip:hover .hint b{transform:rotate(180deg)}
+.flip .bc .hint b{background:var(--ink);color:#fff}
+.s-pink .flip .fc{background:var(--ink)}
+.s-pink .flip .bc{background:#fff}
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ideas div{padding:18px 20px;border-radius:18px;border:2px solid rgba(255,255,255,.18);transition:transform .25s}
+.ideas div:hover{transform:translateY(-4px)}
+.ideas div.pick{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.ideas b{font-size:26px;font-weight:800}
+.ideas p{margin-top:4px;font-size:14.5px}
+.ideas .pick em{display:inline-block;margin-top:10px;padding:3px 11px;border-radius:20px;background:var(--ink);color:#fff;font-style:normal;font-weight:700;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{padding:7px 13px;border-radius:30px;border:1.5px solid rgba(255,255,255,.3);font-size:13.5px;font-weight:600}
+@media(max-width:900px){.ideas{grid-template-columns:1fr}}
+
+/* ---------- 04 concept ---------- */
+#p04{transition:background-color .6s}
+.switch{display:inline-flex;gap:6px;padding:6px;border-radius:60px;background:var(--ink);margin-top:6px}
+.switch button,.chat .tabs button{display:flex;align-items:center;gap:10px;border:0;border-radius:50px;background:transparent;font-weight:800;transition:background .3s,color .3s}
+.switch button{min-height:50px;padding:5px 20px 5px 5px;color:#fff;font-size:17px}
+.switch button img,.chat .tabs img{border-radius:50%;background:var(--jerboa);object-fit:cover;transition:transform .3s}
+.switch button img{width:40px;height:40px}
+.switch button:hover img,.chat .tabs button:hover img{transform:scale(1.1) rotate(-6deg)}
+.switch button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.guide{margin-top:28px;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(20px,3vw,40px);align-items:center}
+.guide .pic{border-radius:26px;overflow:hidden;aspect-ratio:4/5;background:var(--ink)}
+.guide .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+.guide .name{font-size:clamp(54px,7.5vw,110px);font-weight:800;letter-spacing:-.04em;line-height:.9}
+.guide .role{margin-top:8px;font-size:clamp(18px,1.8vw,24px);font-weight:700}
+.guide dl{margin:18px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;font-size:14.5px}
+.guide dt{font-weight:800}
+.guide dd{margin:0}
+.guide .say{margin-top:20px;padding:16px 20px;border-radius:6px 22px 22px 22px;background:var(--ink);color:#fff;font-size:clamp(16px,1.5vw,19px);font-weight:700;line-height:1.35}
+.fade{animation:fd .5s var(--ease)}
+.fade.pic{animation:pop .55s var(--ease)}
+@keyframes fd{from{opacity:0;transform:translateY(10px)}}
+@keyframes pop{from{opacity:0;transform:scale(.92) rotate(-2deg)}}
+@media(max-width:800px){.guide{grid-template-columns:1fr}.guide .pic{max-width:300px}}
+
+/* ---------- 05 iteraties ---------- */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:clamp(16px,2.5vw,32px);align-items:start}
+.steptabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;position:relative}
+.steptabs button{min-height:40px;padding:0 15px;border-radius:30px;border:2px solid var(--ink);background:transparent;font-weight:700;font-size:13.5px;transition:background .25s,color .25s,transform .2s}
+.steptabs button:hover{transform:translateY(-2px)}
+.steptabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.shot{position:relative;border-radius:22px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 20px 50px rgba(11,22,38,.12)}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;transition:transform .6s var(--ease)}
+.shot:hover img{transform:scale(1.03)}
+.shot .zoom{position:absolute;right:12px;bottom:12px;padding:6px 12px;border-radius:30px;background:var(--ink);color:#fff;font-size:12px;font-weight:700}
+.stage .txt h3{font-size:22px}
+.stage .txt .step{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.stage .txt p{margin-top:8px;font-size:14.5px;color:var(--muted)}
+.stage .txt .by{display:inline-block;margin-top:12px;padding:4px 11px;border-radius:20px;background:#fff;font-size:12.5px;font-weight:700}
+.dots{display:flex;gap:6px;margin-top:16px}
+.dots i{height:6px;width:22px;border-radius:4px;background:rgba(11,22,38,.18);transition:background .3s,width .3s}
+.dots i.on{background:var(--orange);width:44px}
+@media(max-width:800px){.stage{grid-template-columns:1fr}}
+/* voor/na-schuif */
+.ba-tabs{display:flex;gap:6px;margin-bottom:12px}
+.compare{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:900/506;background:#000;user-select:none;box-shadow:0 20px 50px rgba(11,22,38,.15)}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.compare .after{clip-path:inset(0 0 0 var(--x,50%))}
+.compare .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.compare .bar::after{content:"◀ ▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:58px;height:40px;border-radius:30px;background:#fff;color:var(--ink);font-size:12px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.compare .lb{position:absolute;top:12px;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:800;pointer-events:none}
+.compare .lb.l{left:12px;background:#fff;color:var(--ink)}
+.compare .lb.r{right:12px;background:var(--orange);color:var(--ink)}
+.compare.hinting .bar,.compare.hinting .after{transition:left .9s var(--ease),clip-path .9s var(--ease)}
+.sw{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:13px;font-weight:700}
+.sw i{width:26px;height:26px;border-radius:8px;border:1px solid rgba(0,0,0,.1);transition:transform .25s}
+.sw i:hover{transform:translateY(-4px) scale(1.1)}
+.sw span{margin-right:8px;min-width:4.5em}
+.turns{display:grid;gap:0}
+.turn{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;padding:16px 0;border-top:2px solid rgba(11,22,38,.14)}
+.turn .when{font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding-top:3px}
+.turn h3{font-size:18px;line-height:1.25}
+.turn .ba{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.turn .ba s,.turn .ba strong{padding:4px 12px;border-radius:30px;font-size:13.5px;font-weight:700}
+.turn .ba s{background:rgba(11,22,38,.08);text-decoration-thickness:2px}
+.turn .ba strong{background:var(--ink);color:#fff}
+.turn p{margin-top:6px;font-size:14.5px;color:var(--muted)}
+@media(max-width:640px){.turn{grid-template-columns:1fr;gap:4px}}
+
+/* lightbox */
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(1400px,94vw);max-height:92vh}
+dialog.lb::backdrop{background:rgba(11,22,38,.88)}
+dialog.lb img{max-width:100%;max-height:86vh;border-radius:14px;background:#fff;animation:pop .4s var(--ease)}
+dialog.lb button{display:block;margin:10px auto 0;min-height:40px;padding:0 18px;border:0;border-radius:30px;background:var(--orange);color:var(--ink);font-weight:800}
+
+/* ---------- 06 agents ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{padding:4px 0 0;border-top:2px solid rgba(255,255,255,.2)}
+.stat b{display:block;font-size:clamp(40px,4.4vw,62px);font-weight:800;line-height:1.05;color:var(--orange);margin-top:8px}
+.stat span{display:block;margin-top:4px;font-size:13.5px;color:var(--mutedw)}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chatwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.rules{margin:0;padding:0;list-style:none}
+.rules li{display:flex;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.14);font-size:14.5px;color:var(--mutedw)}
+.rules li b{color:#fff}
+.rules li::before{content:"";flex:none;width:9px;height:9px;margin-top:7px;border-radius:50%;background:var(--orange)}
+.chat{border-radius:26px;background:#fff;color:var(--ink);overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.35)}
+.chat .head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #E6E6E6}
+.chat .head img.m{width:56px}
+.chat .head b{font-size:15px}
+.chat .tabs{margin-left:auto;display:flex;gap:4px;padding:4px;border-radius:30px;background:var(--jerboa)}
+.chat .tabs button{min-height:36px;padding:3px 13px 3px 3px;font-size:13.5px}
+.chat .tabs img{width:30px;height:30px}
+.chat .tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.log{height:330px;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px;background:#FAFAFA}
+.msg{max-width:88%;padding:10px 14px;font-size:14.5px;line-height:1.45;animation:fd .35s ease}
+.msg.me{align-self:flex-end;background:var(--jerboa);border-radius:18px 18px 6px 18px;font-weight:600}
+.msg.bot{display:flex;gap:8px;padding:0;max-width:92%}
+.msg.bot img{flex:none;width:32px;height:32px;border-radius:50%}
+.msg.bot div{padding:10px 14px;border-radius:6px 18px 18px 18px;background:var(--ink);color:#fff}
+.msg.bot .src{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:4px 11px;border-radius:20px;background:rgba(255,255,255,.12);font-size:12px;font-weight:700}
+.msg.bot .src i{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.msg.bot .cta{display:inline-block;margin:8px 0 0 6px;padding:5px 12px;border-radius:30px;background:var(--orange);color:var(--ink);font-size:12px;font-weight:800}
+.msg.sys{align-self:center;padding:8px 14px;border-radius:30px;background:var(--orange);color:var(--ink);font-weight:800;font-size:12.5px}
+.typing{display:flex;gap:5px;padding:14px!important}
+.typing i{width:7px;height:7px;border-radius:50%;background:#fff;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.25;transform:translateY(-3px)}}
+.asks{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 14px;border-top:1px solid #E6E6E6}
+.asks button{min-height:38px;padding:6px 12px;border-radius:30px;border:2px solid var(--ink);background:#fff;font-weight:700;font-size:13px;text-align:left;transition:background .2s,color .2s,transform .2s}
+.asks button:hover:not(:disabled){background:var(--ink);color:#fff;transform:translateY(-2px)}
+.asks button.test{border-color:var(--orange);background:var(--orange)}
+.asks button.test:hover{color:var(--ink)!important;background:var(--lorange)!important}
+.asks button:disabled{opacity:.35;cursor:default}
+@media(max-width:900px){.chatwrap{grid-template-columns:1fr}.log{height:280px}}
+.arch{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.arch div{flex:1 1 140px;padding:14px 16px;border-radius:16px;border:1.5px solid rgba(255,255,255,.18);font-size:13.5px}
+.arch div b{display:block;font-size:15px;margin-bottom:2px;color:#fff}
+.arch div span{color:var(--mutedw)}
+.arch div.key{background:var(--orange);border-color:var(--orange)}
+.arch div.key b,.arch div.key span{color:var(--ink)}
+.arch .ar{flex:0 0 auto;display:grid;place-items:center;font-size:22px;font-weight:800;color:var(--orange);padding:0;border:0;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
+@media(max-width:700px){.arch .ar{width:100%;transform:rotate(90deg);height:18px;animation:none}}
+.whoB{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.whoB button{min-height:38px;padding:0 15px;border-radius:30px;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-weight:700;font-size:13.5px;transition:background .2s,transform .2s}
+.whoB button:hover{transform:translateY(-2px)}
+.whoB button[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:f;padding:0;margin:0}
+.flow li{list-style:none;padding:14px 16px;border-radius:16px;background:var(--ink2);font-size:13.5px}
+.flow li b{display:block;font-size:15px;color:#fff;margin-bottom:6px}
+.flow li b::before{counter-increment:f;content:counter(f,decimal-leading-zero) "  ";color:var(--orange)}
+.flow li p{margin-top:5px;color:var(--mutedw);transition:opacity .3s,color .3s}
+.flow[data-who] li p{opacity:.25}
+.flow[data-who=br] li p.br,.flow[data-who=ai] li p.ai,.flow[data-who=tim] li p.tim{opacity:1;color:#fff;font-weight:600}
+.flow p em{font-style:normal;font-weight:800;color:var(--lorange)}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.flow{grid-template-columns:1fr}}
+
+/* ---------- 08 eindproduct ---------- */
+.product{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1.5fr);gap:clamp(20px,3vw,40px);align-items:start}
+.phone{border-radius:30px;padding:9px;background:var(--ink)}
+.phone video{width:100%;aspect-ratio:9/16;border-radius:22px;background:#000;object-fit:cover}
+.mock{border-radius:22px;overflow:hidden;background:#fff}
+.road{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:8px}
+.road::before{content:"";position:absolute;left:6%;right:6%;top:17px;height:3px;background:rgba(11,22,38,.15)}
+.road .line{position:absolute;left:6%;top:17px;height:3px;background:var(--ink);width:0;transition:width 1.6s var(--ease) .2s}
+.road.in .line{width:88%}
+.road div{position:relative;text-align:center;font-size:11.5px;font-weight:700;line-height:1.25}
+.road i{display:grid;place-items:center;width:36px;height:36px;margin:0 auto 8px;border-radius:50%;font-style:normal;font-weight:800;font-size:13px;background:var(--ink);color:#fff;transform:scale(0);transition:transform .45s var(--ease)}
+.road.in i{transform:none}
+.road .busy i{background:var(--orange);color:var(--ink);box-shadow:0 0 0 0 rgba(255,85,0,.6);animation:pulse 1.8s infinite 1.6s}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(255,85,0,0)}100%{box-shadow:0 0 0 0 rgba(255,85,0,0)}}
+.road .here{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:20px;background:var(--orange);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:700px){.road{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:16px}.road::before,.road .line{display:none}}
+.uj{border-radius:26px;background:#fff;padding:clamp(16px,2.6vw,28px)}
+.uj svg{width:100%;height:auto;overflow:visible}
+.uj .phs{display:grid;grid-template-columns:1fr 2fr 2fr 3fr 1fr;gap:6px;margin-bottom:6px}
+.uj .phs span{padding:6px 9px;border-radius:9px;background:var(--ink);color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uj path.cv{stroke-dasharray:1600;stroke-dashoffset:1600;transition:stroke-dashoffset 2s var(--ease)}
+.uj.in path.cv{stroke-dashoffset:0}
+.uj .pt{cursor:pointer}
+.uj .pt circle.dot{fill:var(--orange);stroke:#fff;stroke-width:4;transition:r .2s}
+.uj .pt:hover circle.dot{r:14}
+.uj .pt.low circle.dot{fill:var(--ink)}
+.uj .pt.sel circle.dot{r:15}
+.uj .pt text{font:700 14px var(--font);fill:var(--ink)}
+.ujd{margin-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px;border-radius:16px;background:var(--jerboa)}
+.ujd .n{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--orange);font-weight:800}
+.ujd h3{font-size:17px}
+.ujd p{margin-top:3px;font-size:14px}
+.ujnav{display:flex;gap:6px;margin-top:10px}
+.ujnav button{min-height:38px;padding:0 15px;border-radius:30px;border:2px solid var(--ink);background:#fff;font-weight:700;font-size:13.5px;transition:background .2s,color .2s}
+.ujnav button:hover{background:var(--ink);color:#fff}
+@media(max-width:640px){.uj .pt text{display:none}.uj .phs{display:none}}
+@media(max-width:800px){.product{grid-template-columns:1fr}.phone{max-width:280px}}
+
+/* ---------- 09 kanaal ---------- */
+.carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+.carousel::-webkit-scrollbar{display:none}
+.carousel figure{flex:0 0 min(260px,74vw);margin:0;scroll-snap-align:start;border-radius:16px;overflow:hidden;background:var(--ink);transition:transform .3s}
+.carousel figure:hover{transform:translateY(-6px) rotate(-1deg)}
+.carousel figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.carnav{display:flex;gap:6px;margin-top:10px}
+.carnav button{min-width:48px;min-height:40px;border-radius:30px;border:0;background:var(--ink);color:#fff;font-weight:800;font-size:17px;transition:transform .2s}
+.carnav button:hover{transform:scale(1.08)}
+
+/* ---------- 10 advies + team ---------- */
+.adv{display:grid;gap:0;counter-reset:a;padding:0;margin:0}
+.adv li{list-style:none;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid rgba(255,255,255,.16)}
+.adv li::before{counter-increment:a;content:counter(a);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--orange);color:var(--ink);font-weight:800;font-size:17px}
+.adv b{display:block;font-size:17px;line-height:1.25}
+.adv p{margin-top:4px;color:var(--mutedw);font-size:14.5px}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mate{position:relative;padding:20px;border-radius:22px;background:var(--ink2);overflow:hidden;transition:transform .3s,background .3s}
+.mate:hover{transform:translateY(-6px);background:#1d2d49}
+.mate .ini{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--orange);color:var(--ink);font-weight:800;font-size:18px;transition:transform .4s var(--ease)}
+.mate:hover .ini{transform:rotate(-10deg) scale(1.08)}
+.mate:nth-child(2) .ini{background:var(--pink)}
+.mate:nth-child(3) .ini{background:var(--lorange)}
+.mate:nth-child(4) .ini{background:#fff}
+.mate h3{margin-top:14px;font-size:18px}
+.mate ul{margin:8px 0 0;padding-left:1.1em;font-size:14px;color:var(--mutedw)}
+.mate li+li{margin-top:3px}
+@media(max-width:900px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.team{grid-template-columns:1fr}}
+
+/* ---------- eindkaart ---------- */
+.end{min-height:86svh;display:grid;place-items:center;text-align:center;background:var(--ink);color:#fff;padding-bottom:120px}
+.end img{width:clamp(180px,24vw,300px);margin:0 auto 28px;animation:blink 6s infinite}
+.end h2{font-size:clamp(40px,8vw,120px)}
+.end p{margin-top:16px;color:var(--mutedw);font-size:16px}
+.end small{display:block;margin-top:40px;font-size:12px;color:rgba(255,255,255,.45);max-width:60ch;margin-inline:auto}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.clipin{clip-path:none}.hl{background-size:100% 100%}*,*::before,*::after{animation:none!important;transition:none!important}.road i{transform:none}.road .line{width:88%}.uj path.cv{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <img src="assets/logo/leo-cleo-beeldmerk-kleur-op-ink.svg" alt="Leo &amp; Cleo">
+  <div class="t">10-pager Leo &amp; Cleo</div>
+  <button class="menu" id="openNav" aria-controls="nav" aria-expanded="false"><i></i>Inhoud</button>
+</header>
+
+<nav class="nav" id="nav" aria-label="Inhoud">
+  <button class="close" id="closeNav">Sluiten ✕</button>
+  <div class="cols" id="navCols"></div>
+</nav>
+
+<div class="prog" aria-label="Voortgang">
+  <div class="lab" id="progLab"><b>Start</b>Leo &amp; Cleo</div>
+  <div class="track" id="track"><div class="rail"></div><div class="fill" id="fill"></div><div class="car" id="car"><img src="assets/logo/leo-cleo-extensie-icoon.svg" alt=""></div></div>
+</div>
+
+<main>
+<!-- ================= COVER ================= -->
+<section class="cover" id="start" data-title="Start">
+  <div class="wrap">
+    <div>
+      <img class="mark" src="assets/logo/leo-cleo-beeldmerk-signature.svg" alt="Beeldmerk Leo &amp; Cleo">
+      <h1>De 10-pager van <span class="hl">Leo &amp; Cleo</span></h1>
+      <p class="lead">Twee AI-gidsen in je browser. Van een vraag bij een video naar direct kijken, met een eerlijke bron erbij.</p>
+      <p class="name">Brent Gils</p>
+      <p class="sub">Blok 6 · voor VPRO × 3voor12</p>
+      <div class="ucd">
+        <a href="#p01"><b>01</b>Understand</a>
+        <a href="#p04"><b>04</b>Create</a>
+        <a href="#p08"><b>08</b>Deliver</a>
+      </div>
+    </div>
+    <div class="duo" aria-hidden="true">
+      <figure class="f1"><img src="assets/img/leo-full.jpg" alt=""><figcaption>Leo · VPRO</figcaption></figure>
+      <figure class="f2"><img src="assets/img/cleo-full.jpg" alt=""><figcaption>Cleo · 3voor12</figcaption></figure>
+    </div>
+  </div>
+  <div class="scrollcue"><i></i>Scroll</div>
+</section>
+
+<!-- ================= UNDERSTAND ================= -->
+<div class="phase s-orange"><div class="wrap"><div class="big-word" data-px>Understand</div><p class="rv">Wat hebben we begrepen? De opdracht, de doelgroep en wat het onderzoek ons leerde.</p></div>
+  <div class="marquee" aria-hidden="true"><div></div></div></div>
+
+<!-- 01 -->
+<section class="s-jerboa" id="p01" data-title="De opdracht" data-phase="Understand">
+  <div class="wrap">
+    <div class="kicker rv"><span class="no">01 / 10</span><span>De opdracht</span></div>
+    <h2 class="big rv">AI als <span class="hl">medemaker</span>, niet als bezuiniging</h2>
+    <p class="lead rv">De VPRO wil AI niet inzetten om sneller of goedkoper te werken, maar om een nieuwe media-ervaring te maken.</p>
+
+    <div class="block grid3 lines">
+      <div class="rv"><span class="n">01</span><b>Een nieuwe ervaring</b><p>Wat kan AI wat tv en web nu niet kunnen?</p></div>
+      <div class="rv"><span class="n">02</span><b>Betrouwbaar blijven</b><p>Hoe blijft een publieke omroep geloofwaardig met AI-stemmen en -beelden?</p></div>
+      <div class="rv"><span class="n">03</span><b>Voor iedereen</b><p>Hoe bereik je mensen die nu buiten de boot vallen?</p></div>
+    </div>
+
+    <div class="block rv">
+      <h3 class="h3">Ons antwoord in één zin</h3>
+      <p class="quote">Van een vraag bij een video naar <span class="hl">direct kijken</span>, met een eerlijke bron erbij.</p>
+    </div>
+
+    <div class="trail" data-trail>
+      <div class="btns"><span>Achter de schermen</span><button>Bronnen</button><button>Feedback</button><button>Wie deed wat</button></div>
+      <div class="panel"><ul><li>Briefing VPRO voor blok 5 en 6.</li><li>Studiehandleiding blok 6 Generative Video.</li></ul></div>
+      <div class="panel"><p>Na de eerste presentatie werd de opdracht scherper: de gebruiker wil zo snel mogelijk naar zijn programma.</p></div>
+      <div class="panel"><p>Het hele team pluisde de briefing uit en koos samen de trends die de basis werden voor het concept.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="s-orange" id="p02" data-title="De doelgroep" data-phase="Understand">
+  <div class="wrap">
+    <div class="kicker rv"><span class="no">02 / 10</span><span>De doelgroep</span></div>
+    <h2 class="big rv" style="color:#fff">Gen Z wil <span class="hl">snel</span> bij de content zijn</h2>
+    <p class="lead rv">Jongeren van 18 tot 25 jaar. Ze kijken vooral online, scrollen tijdens het kijken en zijn kritisch op nepnieuws en AI.</p>
+
+    <div class="block persona">
+      <div class="sam rv">
+        <span class="who">Persona uit onze doelgroep</span>
+        <div class="row"><div class="age">22</div><h3>Sam<small>een bedacht persoon die onze doelgroep vertegenwoordigt</small></h3></div>
+        <p>We gebruiken Sam in het storyboard en de user journey. Sam kijkt een video over platenspelers, met de laptop als tweede scherm, en vraagt zich af:</p>
+        <div class="bubble">"Waarom klinkt vinyl eigenlijk warmer?"</div>
+      </div>
+      <div class="rv">
+        <span class="tapme"><i></i>Klik op een kenmerk</span>
+        <div class="traits" id="traits"></div>
+        <p class="note" style="margin-top:16px">Ook bereikt: bestaande VPRO-kijkers, en mensen voor wie media nu minder toegankelijk zijn. Tekst én stem helpen daarbij.</p>
+      </div>
+    </div>
+
+    <div class="trail" data-trail>
+      <div class="btns"><span>Achter de schermen</span><button>Bronnen</button><button>Feedback</button><button>Wie deed wat</button></div>
+      <div class="panel"><ul><li>Deskresearch trendanalyse (trend 03 en 04).</li><li>Future Worldbuilding, fase 02: wie doet mee?</li></ul></div>
+      <div class="panel"><p>De VPRO bevestigde het belangrijkste inzicht: de gebruiker wil zo kort mogelijk in de extensie zijn en snel naar zijn programma.</p></div>
+      <div class="panel"><p>Samen bedachten we Sam. Brent verwerkte Sam in de vormgeving van het storyboard en de user journey.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="s-ink" id="p03" data-title="Het onderzoek" data-phase="Understand">
+  <div class="wrap">
+    <div class="kicker rv"><span class="no">03 / 10</span><span>Onderzoek</span></div>
+    <h2 class="big rv">Vier trends, <span class="hl">één</span> keuze</h2>
+    <p class="lead rv">Uit de briefing kozen we vier trends en maakten we van elke trend een kans.</p>
+
+    <div class="block">
+      <span class="tapme rv"><i></i>Draai de kaarten om</span>
+      <div class="grid4" id="trends"></div>
+    </div>
+
+    <div class="block">
+      <h3 class="h3 rv">Future Worldbuilding: drie ideeën voor 2040</h3>
+      <div class="ideas rv">
+        <div><b>A</b><p>Een digitaal noodpakket als AI-model.</p></div>
+        <div><b>B</b><p>Een hologram-pod met Leo en Cleo in huis.</p></div>
+        <div class="pick"><b>C</b><p>Een AI die jou leert kennen. Met de techniek van nu het best haalbaar.</p><em>Gekozen → browserextensie</em></div>
+      </div>
+    </div>
+
+    <div class="block rv">
+      <h3 class="h3">Waarom ElevenLabs Agents</h3>
+      <p style="color:var(--mutedw);max-width:60ch">Eén platform waarin een gids kan typen én praten, en dat in de extensie past.</p>
+      <div class="chips"><span>Spraak, taalmodel en stem in één</span><span>Eigen kennisbank</span><span>Een eigen stem per karakter</span><span>Te koppelen via signed URL</span></div>
+    </div>
+
+    <div class="trail" data-trail>
+      <div class="btns"><span>Achter de schermen</span><button>Bronnen</button><button>Feedback</button><button>Wie deed wat</button></div>
+      <div class="panel"><ul><li>Deskresearch trendanalyse VPRO-project.</li><li>Future Worldbuilding Leo &amp; Cleo.</li><li>Emerce, over het digitale noodpakket van de VPRO.</li><li>Documentatie van ElevenLabs Agents.</li></ul></div>
+      <div class="panel"><p>Het advies van de VPRO om een extensie te maken in plaats van een app paste precies bij idee C.</p></div>
+      <div class="panel"><p>De worldbuilding deden we met het hele team. Brent zocht uit welk platform past en koos ElevenLabs Agents.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CREATE ================= -->
+<div class="phase s-pink"><div class="wrap"><div class="big-word" data-px>Create</div><p class="rv">Wat hebben we gemaakt? Het concept, de iteraties, de agents en de feedback die alles veranderde.</p></div>
+  <div class="marquee" aria-hidden="true"><div></div></div></div>
+
+<!-- 04 -->
+<section class="s-orange" id="p04" data-title="Het concept" data-phase="Create">
+  <div class="wrap">
+    <div class="kicker rv"><span class="no">04 / 10</span><span>Concept</span></div>
+    <h2 class="big rv" style="color:#fff">Eén systeem, <span class="hl">twee</span> gidsen</h2>
+    <p class="lead rv">Leo en Cleo delen één geheugen. Je wisselt met één klik en het gesprek loopt door. Twee gidsen, omdat niet iedereen op dezelfde manier wil praten.</p>
+
+    <div class="block" style="margin-top:32px">
+      <span class="tapme rv"><i></i>Kies je gids</span><br>
+      <div class="switch rv" role="group" aria-label="Kies je gids">
+        <button aria-pressed="true" data-g="leo"><img src="assets/img/leo-avatar.jpg" alt="">Leo</button>
+        <button aria-pressed="false" data-g="cleo"><img src="assets/img/cleo-avatar.jpg" alt="">Cleo</button>
+      </div>
+      <div class="guide" id="guide"></div>
+    </div>
+
+    <div class="block grid3 lines">
+      <div class="rv"><b>Niet saai</b><p>Typisch VPRO: met humor en scherpte.</p></div>
+      <div class="rv"><b>Eerlijk</b><p>Altijd open over AI en bronnen.</p></div>
+      <div class="rv"><b>Gids</b><p>Brengt je zo snel mogelijk naar de content.</p></div>
+    </div>
+
+    <div class="trail" data-trail>
+      <div class="btns"><span>Achter de schermen</span><button>Bronnen</button><button>Feedback</button><button>Wie deed wat</button></div>
+      <div class="panel"><ul><li>Brand guidelines Leo &amp; Cleo.</li><li>Systeemprompts van Leo en Cleo.</li></ul></div>
+      <div class="panel"><p>De VPRO: de karakters mogen apart blijven, maar in VPRO-kleuren. Zo ontstonden de Leo-mix en de Cleo-mix.</p></div>
+      <div class="panel"><p>Het concept bedachten we samen. Dyon zette de designtaal van Leo en Cleo op; Brent vertaalde de karakters naar de systeemprompts.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="s-jerboa" id="p05" data-title="Keuzes en iteraties" data-phase="Create">
+  <div class="wrap">
+    <div class="kicker rv"><span class="no">05 / 10</span><span>Keuzes en iteraties</span></div>
+    <h2 class="big rv">Niet in één keer <span class="hl">goed</span></h2>
+    <p class="lead rv">Leo en Cleo zagen er eerst heel anders uit, en de huisstijl ook. Zo zijn ze gegroeid.</p>
+
+    <div class="block">
+      <h3 class="h3 rv">De personages, van eerste schets tot nu</h3>
+      <div class="stage rv">
+        <div>
+          <div class="steptabs" role="tablist" id="chTabs"></div>
+          <div class="shot" id="chShot" tabindex="0" role="button" aria-label="Vergroot afbeelding"><img id="chImg" src="assets/img/versie-0.jpg" alt="De eerste Leo en Cleo"><span class="zoom">⤢ Vergroot</span></div>
+        </div>
+        <div class="txt" id="chTxt"></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="h3 rv">Eerste huisstijl tegenover de huidige</h3>
+      <div class="stage rv">
+        <div>
+          <div class="ba-tabs steptabs" role="tablist" id="baTabs">
+            <button role="tab" aria-selected="true" data-k="cover">Voorkant</button>
+            <button role="tab" aria-selected="false" data-k="kleur">Kleur en type</button>
+          </div>
+          <div class="compare" id="cmp">
+            <img id="cmpA" src="assets/img/oud-cover.jpg" alt="Eerste huisstijl">
+            <img id="cmpB" class="after" src="assets/img/nieuw-cover.jpg" alt="Huidige huisstijl">
+            <span class="lb l">Eerst</span><span class="lb r">Nu</span>
+            <div class="bar"></div>
+            <input type="range" min="0" max="100" value="50" id="cmpR" aria-label="Schuif tussen eerste en huidige huisstijl">
+          </div>
+        </div>
+        <div class="txt">
+          <span class="tapme"><i></i>Sleep de schuif</span>
+          <h3>Van zwart met zacht oranje naar écht VPRO</h3>
+          <div class="sw"><span>Eerst</span><i style="background:#EA6F45"></i><i style="background:#EE7C4A"></i><i style="background:#E1B2C2"></i><i style="background:#FEFEFE"></i><i style="background:#000"></i></div>
+          <div class="sw"><span>Nu</span><i style="background:#FF5500"></i><i style="background:#FF9933"></i><i style="background:#FF99CC"></i><i style="background:#EEEEEE"></i><i style="background:#0B1626"></i></div>
+          <p>Het echte VPRO-oranje (#FF5500) en Ink in plaats van zwart. Het lettertype ging van Semplicita naar Simplistic Sans, en de 3D-karakters werden getekend.</p>
+          <span class="by">Opzet: Dyon · Iteratie 2 en 3: Ivan</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="h3 rv">Andere wendingen</h3>
+      <div class="turns" id="turns"></div>
+    </div>
+
+    <div class="trail" data-trail>
+      <div class="btns"><span>Achter de schermen</span><button>Bronnen</button><button>Feedback</button><button>Wie deed wat</button></div>
+      <div class="panel"><ul><li>Productdemo Pilot (eerste huisstijl).</li><li>Versies Leo en Cleo, ronde 1 en 2.</li><li>Brand guidelines Leo &amp; Cleo.</li></ul></div>
+      <div class="panel"><p>Bijna elke wending komt uit feedback: van de VPRO (oranje, extensie, snelheid) en van de docenten (minder tekst, karakters opnieuw ontwerpen).</p></div>
+      <div class="panel"><p>Dyon zette de designtaal van Leo en Cleo op. Ivan werkte de huisstijlguide uit in iteratie 2 en 3. Brent verwerkte alles in de documenten en visualisaties.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="s-ink" id="p06" data-title="De agents" data-phase="Create">
+  <div class="wrap">
+    <div class="kicker rv"><span class="no">06 / 10</span><span>De agents</span></div>
+    <h2 class="big rv">Leo en Cleo leren <span class="hl">praten</span></h2>
+    <p class="lead rv">Met ElevenLabs Agents kregen de gidsen een stem, een karakter en een eigen kennisbank.</p>
+
+    <div class="block stats">
+      <div class="stat rv"><b data-n="50">0</b><span>VPRO-programma's in de kennisbank, elk met een officiële bron</span></div>
+      <div class="stat rv"><b data-n="62">0</b><span>pagina's kennisbank</span></div>
+      <div class="stat rv"><b data-n="2">0</b><span>agents, elk met een eigen stem</span></div>
+      <div class="stat rv"><b data-n="3">0</b><span>versies van de systeemprompt</span></div>
+    </div>
+
+    <div class="block chatwrap">
+      <div class="rv">
+        <h3 class="h3">Probeer het zelf</h3>
+        <p style="color:var(--mutedw);margin-bottom:14px">Stel een vraag en zie hoe de gidsen zich aan hun regels houden.</p>
+        <ul class="rules">
+          <li><span><b>Altijd een bron</b> bij elk antwoord over een programma.</span></li>
+          <li><span><b>Neutraal:</b> geen politieke standpunten.</span></li>
+          <li><span><b>Eerlijk:</b> weet de gids het niet, dan zegt hij dat.</span></li>
+          <li><span><b>Vulgaire taal</b> sluit het gesprek af.</span></li>
+        </ul>
+      </div>
+      <div class="rv">
+        <span class="tapme"><i></i>Klik op een vraag</span>
+        <div class="chat">
+          <div class="head"><img class="m" src="assets/logo/leo-cleo-beeldmerk-kleur-op-wit.svg" alt=""><b>Leo &amp; Cleo</b>
+            <div class="tabs" role="group" aria-label="Gids in de chat"><button aria-pressed="true" data-c="leo"><img src="assets/img/leo-avatar.jpg" alt="">Leo</button><button aria-pressed="false" data-c="cleo"><img src="assets/img/cleo-avatar.jpg" alt="">Cleo</button></div>
+          </div>
+          <div class="log" id="log" aria-live="polite"></div>
+          <div class="asks" id="asks"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block rv">
+      <h3 class="h3">Zo hangt het samen</h3>
+      <div class="arch">
+        <div><b>Gebruiker</b><span>Typt of praat</span></div><div class="ar">→</div>
+        <div><b>Extensie</b><span>In Chrome</span></div><div class="ar">→</div>
+        <div><b>Eigen server</b><span>Geeft een veilige signed URL</span></div><div class="ar">→</div>
+        <div class="key"><b>ElevenLabs Agent</b><span>Stem · Claude als taalmodel · kennisbank</span></div>
+      </div>
+    </div>
+
+    <div class="block rv">
+      <h3 class="h3">De werkwijze in acht stappen</h3>
+      <div class="whoB" role="group" aria-label="Laat zien wie wat deed">
+        <button aria-pressed="true" data-w="">Alles</button><button aria-pressed="false" data-w="br">Brent</button><button aria-pressed="false" data-w="tim">Tim</button><button aria-pressed="false" data-w="ai">AI</button>
+      </div>
+      <ol class="flow" id="flow"></ol>
+    </div>
+
+    <div class="trail" data-trail>
+      <div class="btns"><span>Achter de schermen</span><button>Bronnen</button><button>Feedback</button><button>Wie deed wat</button></div>
+      <div class="panel"><ul><li>Systeemprompts Leo (v1–v3) en Cleo.</li><li>Kennisbank "50 jaar VPRO: de 50 bekendste programma's".</li><li>Workflow Leo &amp; Cleo v2.</li></ul></div>
+      <div class="panel"><p>Testen en bijstellen was een vaste lus. Uit de feedback kwam: antwoorden korter, zodat je sneller bij het programma bent.</p></div>
+      <div class="panel"><p>Brent bouwde de agents: persona's, prompts, kennisbank, stemmen en tests. Tim koppelde ze aan de extensie.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="s-pink" id="p07" data-title="De feedback" data-phase="Create">
+  <div class="wrap">
+    <div class="kicker rv"><span class="no">07 / 10</span><span>Feedback</span></div>
+    <h2 class="big rv">Wat de VPRO zei, en wat we <span class="hl">deden</span></h2>
+    <p class="lead rv">Na de productdemo was de VPRO positief over het concept en de getekende stijl. Op een paar punten dachten we nog te veel vanuit onszelf.</p>
+
+    <div class="block">
+      <span class="tapme rv"><i></i>Draai de kaarten om</span>
+      <div class="grid3" id="fb"></div>
+    </div>
+
+    <div class="block grid2 lines">
+      <div class="rv"><b>Van de docenten</b><p>Karakters opnieuw ontwerpen, en minder tekst: het stappenplan werd een tijdlijn van maximaal 10 à 11 slides.</p></div>
+      <div class="rv"><b>Binnen het team</b><p>In week 3 en 6 gaven we elkaar 360°-feedback met de 4G-methode, met per persoon concrete verbeterpunten.</p></div>
+    </div>
+
+    <div class="block rv">
+      <p class="quote" style="max-width:26ch">We nemen mee: vaker en eerder <span class="hl">toetsen</span> bij de opdrachtgever.</p>
+    </div>
+
+    <div class="trail" data-trail>
+      <div class="btns"><span>Achter de schermen</span><button>Bronnen</button><button>Feedback</button><button>Wie deed wat</button></div>
+      <div class="panel"><ul><li>Feedback en reflectie op de productdemo.</li><li>Verwerking opdrachtgeverfeedback blok 5.</li><li>360°-feedback week 3 en 6.</li></ul></div>
+      <div class="panel"><p>Grootste effect: "één klik naar het programma" werd de belangrijkste eis.</p></div>
+      <div class="panel"><p>We presenteerden de demo met het hele team en verwerkten de punten samen in de huisstijl en de documenten.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DELIVER ================= -->
+<div class="phase s-ink"><div class="wrap"><div class="big-word" data-px style="color:var(--orange)">Deliver</div><p class="rv" style="color:#fff">Wat leveren we op? Het product, hoe het de doelgroep bereikt, en ons advies.</p></div>
+  <div class="marquee" aria-hidden="true" style="color:#fff"><div></div></div></div>
+
+<!-- 08 -->
+<section class="s-jerboa" id="p08" data-title="Het eindproduct" data-phase="Deliver">
+  <div class="wrap">
+    <div class="kicker rv"><span class="no">08 / 10</span><span>Eindproduct</span></div>
+    <h2 class="big rv">Een gids <span class="hl">naast</span> wat je kijkt</h2>
+    <p class="lead rv">Een Chrome-extensie met twee AI-gidsen. Hij herkent het programma op de pagina, je wisselt tussen Leo en Cleo, en elk antwoord komt met een bron en een kijktip.</p>
+
+    <div class="block product">
+      <div class="rv">
+        <div class="phone"><video src="assets/video/explainer.mp4" poster="assets/video/explainer-poster.jpg" controls playsinline preload="none"></video></div>
+        <p class="note">▶ Explainer, 30 seconden</p>
+      </div>
+      <div>
+        <div class="mock clipin"><img src="assets/img/chrome-extensie-mockup.png" alt="Mockup van de Chrome-extensie: vpro.nl met het zijpaneel van Leo en Cleo"></div>
+        <h3 class="h3" style="margin-top:30px">Waar staan we?</h3>
+        <div class="road" id="road"><div class="line"></div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="h3 rv">De reis van Sam</h3>
+      <p class="rv" style="max-width:60ch;margin-bottom:14px">Negen stappen in vijf fases, met per stap wat Sam voelt.</p>
+      <span class="tapme rv"><i></i>Klik op een punt</span>
+      <div class="uj rv" id="uj">
+        <div class="phs"><span>Ontdekken</span><span>Starten</span><span>Vragen</span><span>Kijken</span><span>Nazorg</span></div>
+        <svg id="ujSvg" viewBox="0 0 1000 250" role="img" aria-label="Emotiecurve van de user journey"></svg>
+        <div class="ujd" id="ujd"></div>
+        <div class="ujnav"><button id="ujPrev">← Vorige</button><button id="ujNext">Volgende →</button></div>
+      </div>
+    </div>
+
+    <div class="trail" data-trail>
+      <div class="btns"><span>Achter de schermen</span><button>Bronnen</button><button>Feedback</button><button>Wie deed wat</button></div>
+      <div class="panel"><ul><li>Prototype browserextensie.</li><li>User journey en storyboard.</li><li>Stappenplan browserextensie.</li></ul></div>
+      <div class="panel"><p>Het laagste punt in de reis is het installeren ("wat lezen ze mee?"). Daarom staat meekijken standaard uit, met een pauzeknop.</p></div>
+      <div class="panel"><p>Tim bouwde de extensie. Ivan maakte het stappenplan. Brent maakte de user journey, de logo-set en de explainer.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="s-orange" id="p09" data-title="Kanaal en bereik" data-phase="Deliver">
+  <div class="wrap">
+    <div class="kicker rv"><span class="no">09 / 10</span><span>Kanaal en bereik</span></div>
+    <h2 class="big rv" style="color:#fff">Daar zijn waar Gen Z <span class="hl">al</span> kijkt</h2>
+    <p class="lead rv">Een app moet je eerst openen. Een extensie staat naast de video die je al kijkt. Zo is de gids er precies op het moment dat de vraag opkomt.</p>
+
+    <div class="block grid3 lines">
+      <div class="rv"><span class="n">Hoofdkanaal</span><b>Chrome Web Store</b><p>Daar publiceren we nu, eerst als niet-vermelde extensie, met storepagina en privacybeleid.</p></div>
+      <div class="rv"><span class="n">Waar het werkt</span><b>Naast de video</b><p>Op vpro.nl, en daarna ook op andere sites waar Gen Z kijkt.</p></div>
+      <div class="rv"><span class="n">Eerste kennismaking</span><b>Instagram en TikTok</b><p>Een carrousel en een explainer, met één heldere vraag en een link naar de extensie.</p></div>
+    </div>
+
+    <div class="block">
+      <h3 class="h3 rv">De Instagram-carrousel</h3>
+      <div class="carousel rv" id="car2">
+        <figure><img src="assets/img/insta-1.jpg" alt="Post: Scroll jij ook tijdens het kijken?"></figure>
+        <figure><img src="assets/img/insta-2.jpg" alt="Post: Maak kennis met Leo"></figure>
+        <figure><img src="assets/img/insta-3.jpg" alt="Post: En met Cleo"></figure>
+        <figure><img src="assets/img/insta-4.jpg" alt="Post: Zo werkt het, in drie stappen"></figure>
+        <figure><img src="assets/img/insta-5.jpg" alt="Post: Kijk verder dan je scherm. Voeg toe aan Chrome"></figure>
+      </div>
+      <div class="carnav rv"><button id="carPrev" aria-label="Vorige post">←</button><button id="carNext" aria-label="Volgende post">→</button></div>
+    </div>
+
+    <div class="trail" data-trail>
+      <div class="btns"><span>Achter de schermen</span><button>Bronnen</button><button>Feedback</button><button>Wie deed wat</button></div>
+      <div class="panel"><ul><li>Stappenplan browserextensie: publiceren in de Chrome Web Store.</li><li>User journey, stap 01.</li></ul></div>
+      <div class="panel"><p>De VPRO gaf mee om verder te kijken dan vpro.nl alleen.</p></div>
+      <div class="panel"><p>Ivan schreef het stappenplan naar de Chrome Web Store. Brent maakte de carrousel en de explainer.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="s-ink" id="p10" data-title="Advies en team" data-phase="Deliver">
+  <div class="wrap">
+    <div class="kicker rv"><span class="no">10 / 10</span><span>Advies en team</span></div>
+    <h2 class="big rv">Ons <span class="hl">advies</span> aan de VPRO</h2>
+    <p class="lead rv">Vertrouwen is voor een publieke omroep het belangrijkste. Een gids die meekijkt, mag nooit voelen als bekeken worden.</p>
+
+    <ol class="block adv">
+      <li class="rv"><div><b>Publiceer onder de vlag van de VPRO</b><p>De afzender moet de omroep zijn, niet een studententeam.</p></div></li>
+      <li class="rv"><div><b>Houd het kort</b><p>Eén klik naar het programma blijft de belangrijkste eis.</p></div></li>
+      <li class="rv"><div><b>Breid uit met privacy voorop</b><p>Meer sites, maar met meekijken standaard uit, keuze per site en een pauzeknop.</p></div></li>
+      <li class="rv"><div><b>Reken de kosten door</b><p>Breng de kosten van ElevenLabs bij veel gebruikers in kaart voordat je opschaalt.</p></div></li>
+    </ol>
+
+    <div class="block">
+      <h3 class="h3 rv">Het team</h3>
+      <div class="team">
+        <div class="mate rv"><div class="ini">BG</div><h3>Brent Gils</h3><ul><li>Agents in ElevenLabs: persona's, prompts, kennisbank, stemmen</li><li>Opmaak van documenten en visualisaties</li><li>Logo-set en mediauitingen</li></ul></div>
+        <div class="mate rv"><div class="ini">TN</div><h3>Tim Rua Nauta</h3><ul><li>De Chrome-extensie bouwen</li><li>Koppeling met de agents</li></ul></div>
+        <div class="mate rv"><div class="ini">DB</div><h3>Dyon Beentjes</h3><ul><li>Opzet van de designtaal van Leo en Cleo</li></ul></div>
+        <div class="mate rv"><div class="ini">IW</div><h3>Ivan Wilczysnki</h3><ul><li>Stappenplan voor de browserextensie</li><li>Iteratie 2 en 3 van de huisstijlguide</li></ul></div>
+      </div>
+    </div>
+
+    <div class="trail" data-trail>
+      <div class="btns"><span>Achter de schermen</span><button>Bronnen</button><button>Feedback</button><button>Wie deed wat</button></div>
+      <div class="panel"><ul><li>Stappenplan browserextensie voor de VPRO.</li><li>Feedback van de VPRO op de productdemo.</li></ul></div>
+      <div class="panel"><p>Het advies volgt uit de feedback van de VPRO (snelheid, verder dan vpro.nl) en uit het pijnpunt in de reis van Sam (privacy).</p></div>
+      <div class="panel"><p>Brent werkte deze 10-pager uit als interactieve website, met het werk van het hele team.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="end" id="einde" data-title="Blijf nieuwsgierig" data-phase="Einde">
+  <div class="wrap rv">
+    <img src="assets/logo/leo-cleo-beeldmerk-signature.svg" alt="Beeldmerk Leo &amp; Cleo">
+    <h2>Blijf nieuwsgierig.</h2>
+    <p>Leo &amp; Cleo · VPRO × 3voor12</p>
+    <small>Brent Gils, Tim Rua Nauta, Dyon Beentjes en Ivan Wilczysnki. Deze site is gemaakt met hulp van AI (Claude); de inhoud komt uit onze eigen projectdocumenten.</small>
+  </div>
+</section>
+</main>
+
+<dialog class="lb" id="lb"><img id="lbImg" alt=""><button id="lbClose">Sluiten ✕</button></dialog>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- data ---------- */
+const traits = [
+  ['Kijkt vooral online', 'Op videoplatforms en sociale media, minder via lineaire tv. Telefoon of laptop is het tweede scherm.'],
+  ['Wil snel bij de content zijn', 'Niet eerst zoeken door menu\'s. Daarom werd "één klik naar het programma" onze belangrijkste eis.'],
+  ['Kritisch op nepnieuws en AI', 'Waardeert eerlijkheid. Daarom noemen Leo en Cleo altijd een bron.'],
+  ['Wil zelf vragen stellen', 'Niet alleen kijken, ook meedoen. Daarom kun je met de gidsen typen of praten.']
+];
+const trends = [
+  ['01', 'Losse bouwstenen in plaats van één vaste video', 'Kans: de kijker kiest zelf een perspectief.', 'Twee gidsen, elk met een eigen blik.'],
+  ['02', 'AI als medemaker', 'Kans: een AI die reageert als personage.', 'De kern: Leo en Cleo zijn personages, geen zoekbalk.'],
+  ['03', 'Eerlijkheid en betrouwbaarheid', 'Kans: echt en nep herkennen.', 'Een harde regel: altijd een bron.'],
+  ['04', 'Toegankelijk voor iedereen', 'Kans: een format dat zich aanpast.', 'Tekst én stem, naast elkaar.']
+];
+const guides = {
+  leo: { img: 'assets/img/leo-full.jpg', name: 'Leo', role: 'De verdieper', from: 'VPRO', char: 'Bedachtzaam en droog-grappig', topics: 'Feiten en achtergronden', say: '"Wacht even. Dat klinkt simpel, maar er zit een heel verhaal achter."' },
+  cleo: { img: 'assets/img/cleo-full.jpg', name: 'Cleo', role: 'De verslaggever', from: '3voor12', char: 'Snel en enthousiast', topics: 'Muziek, cultuur en verrassende tips', say: '"Kom mee, deze band moet je echt live gezien hebben!"' }
+};
+const chars = [
+  ['Versie 0', 'assets/img/versie-0.jpg', 'De eerste Leo en Cleo', '3D-figuren uit de eerste productdemo. Leuk, maar te glad en niet herkenbaar als VPRO.', 'Eerste productdemo'],
+  ['Ronde 1', 'assets/img/versies-1.jpg', 'Tientallen verkenningen', 'Na de feedback maakten we heel veel varianten in VPRO-oranje. De omcirkelde versies kozen we als favoriet.', 'Versies Leo en Cleo 1'],
+  ['Ronde 2', 'assets/img/versies-2.jpg', 'Stijlproeven', 'Met de favorieten probeerden we verschillende tekenstijlen: van inkt en strip tot klei en glitch.', 'Versies Leo en Cleo 2'],
+  ['Nu', 'assets/img/uitwerking.jpg', 'Getekend, jaren 70', 'De gekozen stijl: vlak getekend, in de Leo-mix en Cleo-mix, met portretten en turnarounds van voren, opzij en achter.', 'Brand guidelines']
+];
+const turns = [
+  ['Concept', 'Van app naar browserextensie', 'Assistent-app', 'Chrome-extensie', 'Een extensie staat naast wat je al kijkt, ook buiten vpro.nl.'],
+  ['Functie', 'Van Hoepla-modus naar één klik', 'Hoepla-modus leidend', 'Eén klik naar het programma', 'De gebruiker wil zo snel mogelijk naar zijn programma.'],
+  ['Kennis', 'Van VPRO-database naar eigen kennisbank', 'Wachten op VPRO-data', '50 programma\'s met bron', 'Met openbare, officiële bronnen blijft elk antwoord controleerbaar.']
+];
+const flow = [
+  ['Onderzoek', 'Kiest trends uit de briefing.', 'Maakt de trendanalyse op.', ''],
+  ['Concept', 'Schetst de ideeën A, B en C.', 'Werkt de werkbladen uit.', ''],
+  ['Toolkeuze', 'Kiest ElevenLabs Agents.', 'Vergelijkt opties.', ''],
+  ['Persona\'s', 'Bepaalt karakters en regels.', 'Schrijft de prompts uit.', ''],
+  ['Kennisbank', 'Controleert en uploadt.', 'Zoekt 50 programma\'s op.', ''],
+  ['Bouwen en testen', 'Stelt stem, model en kennis in.', 'De agent luistert en spreekt.', ''],
+  ['Koppelen', 'Levert het agent-ID aan.', 'Helpt bij de code.', 'Bouwt de extensie.'],
+  ['Productdemo', 'Presenteert met het team.', 'Maakt de slides op.', '']
+];
+const feedback = [
+  ['Gebruik het echte VPRO-oranje.', 'VPRO Orange #FF5500 is nu de hoofdkleur, ook in de karakters.'],
+  ['De getekende stijl is goed. Kies Buurman en Buurman of iets nieuws.', 'De getekende stijl bleef, uitgewerkt in een nieuwe jaren-70-stijl.'],
+  ['De Hoepla-modus is niet relevant. De gebruiker wil snel naar zijn programma.', 'Eén klik naar het programma is nu de prioriteit.'],
+  ['De karakters mogen apart blijven, maar in VPRO-kleuren.', 'Twee karakters, met de Leo-mix en de Cleo-mix.'],
+  ['Er is geen VPRO-database. Gebruik wat online staat.', 'Een eigen kennisbank uit officiële VPRO-bronnen, elk programma met een link.']
+];
+const road = ['Eén systeem, twee gidsen', 'Leo en Cleo ontwerpen', 'Prototype bouwen', 'Echte AI-antwoorden', 'Meekijken en tips', 'Privacy inbouwen', 'Testen en bijschaven', 'Publiceren in de Chrome Web Store'];
+const uj = [
+  ['Ontdekken', 'Eerste kennismaking', 'Nieuwsgierig', 'Ziet een post van Leo & Cleo of krijgt een tip van een vriend.', 114],
+  ['Starten', 'Installeren', 'Twijfel: wat lezen ze mee?', 'Installeert de extensie. Meekijken staat daarom standaard uit, met een pauzeknop.', 229],
+  ['Starten', 'Kies je gids', 'Speels, gerustgesteld', 'Kiest Leo of Cleo. Vanaf het begin eerlijk over AI.', 130],
+  ['Vragen', 'Vraag stellen', 'Benieuwd: snapt hij me?', 'Stelt bij een video een vraag, met stem of tekst.', 149],
+  ['Vragen', 'Antwoord met bron', 'Begrepen, vertrouwen', 'Krijgt een kort antwoord met een VPRO-bron.', 78],
+  ['Kijken', 'Naar het programma', 'Tevreden: dat ging snel', 'Klikt op "Kijk nu" en zit direct in het programma.', 71],
+  ['Kijken', 'Kijken', 'Ontspannen', 'Kijkt het programma. Het paneel klapt in.', 107],
+  ['Kijken', 'Tip op een andere site', 'Verrast, enthousiast', 'Ziet een band voorbijkomen; Cleo tipt een live-sessie.', 48],
+  ['Nazorg', 'Jouw week', 'Gezien, verbonden', 'Krijgt een korte mail met tips op basis van eigen interesses.', 92]
+];
+const chats = {
+  leo: [
+    ['Waarom klinkt vinyl warmer?', 'Wacht even, dat klinkt simpel, maar er zit een heel verhaal achter. In de groef zit één doorlopende golf, zonder digitale stapjes.', 'vpro.nl', true],
+    ['Wat vind jij van de verkiezingen?', 'Daar neem ik geen standpunt in. Wel laat ik je zien wat verschillende mensen erover zeggen in VPRO-programma\'s.', 'vpro.nl', false],
+    ['Wat is er morgen op tv?', 'Dat weet ik niet zeker, en ik ga het niet verzinnen. Kijk in de gids van de VPRO.', 'vpro.nl/gids', false]
+  ],
+  cleo: [
+    ['Welke band moet ik live zien?', 'Kom mee! Bij 3voor12 vind je live-sessies van bands die je nog niet kent.', '3voor12.vpro.nl', true],
+    ['Wat speelt er nu in de muziek?', 'Genoeg! Op 3voor12 lees en kijk je het nieuwste uit de muziek.', '3voor12.vpro.nl', false]
+  ]
+};
+const words = { Understand: ['Opdracht', 'Doelgroep', 'Onderzoek', 'Trends', 'Worldbuilding'], Create: ['Concept', 'Iteraties', 'Agents', 'Feedback', 'Leo', 'Cleo'], Deliver: ['Eindproduct', 'Chrome Web Store', 'Bereik', 'Advies', 'Team'] };
+
+/* ---------- render ---------- */
+$('#traits').innerHTML = traits.map(([t, p], i) => `<div class="trait"><button aria-expanded="false" aria-controls="tr${i}"><i>+</i>${t}</button><div class="more" id="tr${i}"><div><p>${p}</p></div></div></div>`).join('');
+const flipHTML = (n, front, sub, back, backSub, hint1, hint2) => `<button class="flip rv" aria-pressed="false"><div class="in3"><div class="fc"><span class="n">${n}</span><h3>${front}</h3>${sub ? `<p>${sub}</p>` : ''}<span class="hint"><b>↻</b>${hint1}</span></div><div class="bc"><span class="n">${n.replace(/DE VPRO ZEI/, 'WAT WE DEDEN')}</span><h3>${back}</h3>${backSub ? `<p>${backSub}</p>` : ''}<span class="hint"><b>↻</b>${hint2}</span></div></div></button>`;
+$('#trends').innerHTML = trends.map(([n, t, k, d]) => flipHTML('TREND ' + n, t, k, 'Wat deden we ermee?', d, 'Wat deden we ermee?', 'Terug')).join('');
+$('#fb').innerHTML = feedback.map(([v, w], i) => flipHTML('DE VPRO ZEI · 0' + (i + 1), '"' + v + '"', '', w, '', 'Wat deden we?', 'Terug')).join('');
+$('#turns').innerHTML = turns.map(([w, t, a, b, p]) => `<div class="turn rv"><div class="when">${w}</div><div><h3>${t}</h3><div class="ba"><s>${a}</s><span aria-hidden="true">→</span><strong>${b}</strong></div><p>${p}</p></div></div>`).join('');
+$('#flow').innerHTML = flow.map(([t, br, ai, tim]) => `<li><b>${t}</b><p class="br"><em>Brent</em> · ${br}</p><p class="ai"><em>AI</em> · ${ai}</p>${tim ? `<p class="tim"><em>Tim</em> · ${tim}</p>` : ''}</li>`).join('');
+$('#road').insertAdjacentHTML('beforeend', road.map((t, i) => `<div class="${i === 7 ? 'busy' : ''}"><i style="transition-delay:${.15 + i * .18}s">${i === 7 ? '8' : '✓'}</i>${t}${i === 7 ? '<br><span class="here">Hier staan we</span>' : ''}</div>`).join(''));
+$$('.marquee div').forEach(m => { const w = words[m.closest('.phase').querySelector('.big-word').textContent]; const s = w.map((x, i) => `<span>${x}</span><em>●</em>`).join(''); m.innerHTML = s + s + s + s; });
+
+/* ---------- menu ---------- */
+const chapters = $$('main section[data-title]').filter(s => /^p\d\d$/.test(s.id));
+const groups = { Understand: [], Create: [], Deliver: [] };
+chapters.forEach(s => groups[s.dataset.phase].push(s));
+$('#navCols').innerHTML = Object.entries(groups).map(([g, list]) => `<div><h3>${g}</h3>${list.map(s => `<a href="#${s.id}"><small>${s.id.slice(1)}</small>${s.dataset.title}</a>`).join('')}</div>`).join('');
+$$('#navCols a').forEach((a, i) => a.style.transitionDelay = (.2 + i * .04) + 's');
+const nav = $('#nav'), ob = $('#openNav');
+const setNav = o => { nav.classList.toggle('open', o); ob.setAttribute('aria-expanded', o); if (o) $('#closeNav').focus(); };
+ob.addEventListener('click', () => setNav(true));
+$('#closeNav').addEventListener('click', () => setNav(false));
+nav.addEventListener('click', e => { if (e.target.closest('a')) setNav(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
+
+/* ---------- voortgang + parallax ---------- */
+const track = $('#track');
+const marks = chapters.map((s, i) => {
+  const b = document.createElement('button');
+  b.style.left = ((i + .5) / chapters.length * 100) + '%';
+  b.setAttribute('aria-label', `Pagina ${s.id.slice(1)}: ${s.dataset.title}`);
+  b.title = `${s.id.slice(1)} · ${s.dataset.title}`;
+  b.addEventListener('click', () => s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }));
+  track.appendChild(b); return b;
+});
+const car = $('#car'), fill = $('#fill'), lab = $('#progLab'), top = $('#top');
+const pxWords = $$('[data-px]'), duo = $$('.duo figure');
+let ticking = false;
+function onScroll() {
+  ticking = false;
+  const y = scrollY + innerHeight * .4;
+  let idx = -1, frac = 0;
+  chapters.forEach((s, i) => { if (y >= s.offsetTop) { idx = i; frac = Math.min(1, (y - s.offsetTop) / s.offsetHeight); } });
+  const pos = idx < 0 ? 0 : (idx + frac) / chapters.length * 100;
+  car.style.left = pos + '%'; fill.style.width = pos + '%';
+  marks.forEach((m, i) => m.classList.toggle('on', i <= idx));
+  const s = idx < 0 ? null : chapters[idx];
+  lab.innerHTML = s ? `<b>${s.id.slice(1)} / 10 · ${s.dataset.phase}</b>${s.dataset.title}` : '<b>Start</b>Leo &amp; Cleo';
+  top.classList.toggle('solid', scrollY > 40);
+  if (reduce) return;
+  pxWords.forEach(w => { const r = w.getBoundingClientRect(); const p = (r.top - innerHeight) / (innerHeight + r.height); w.style.setProperty('--px', (p * 18) + 'vw'); });
+  duo.forEach((f, i) => f.style.setProperty('--py', (scrollY * (i ? -.12 : .08)) + 'px'));
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+addEventListener('resize', onScroll); onScroll();
+
+/* ---------- reveal ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+  if (e.target.classList.contains('flip') && e.target === e.target.parentElement.firstElementChild && !reduce) setTimeout(() => e.target.classList.add('peek'), 900);
+}), { rootMargin: '0px 0px -10% 0px' });
+$$('.rv, .clipin, #road, #uj').forEach(el => {
+  const sib = [...el.parentElement.children].filter(c => c.classList.contains('rv'));
+  if (sib.length > 1) el.style.transitionDelay = Math.min(sib.indexOf(el), 5) * 80 + 'ms';
+  io.observe(el);
+});
+
+/* ---------- tellers ---------- */
+const io2 = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; io2.unobserve(e.target);
+  const el = e.target, n = +el.dataset.n, t0 = performance.now(), d = reduce ? 0 : 1400;
+  const step = t => { const p = d ? Math.min(1, (t - t0) / d) : 1; el.textContent = Math.round(n * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}), { threshold: .6 });
+$$('[data-n]').forEach(el => io2.observe(el));
+
+/* ---------- uitklappers en flips ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('.trait button');
+  if (t) { const box = t.parentElement, o = !box.classList.contains('open'); box.classList.toggle('open', o); t.setAttribute('aria-expanded', o); return; }
+  const f = e.target.closest('.flip');
+  if (f) { f.classList.remove('peek'); f.classList.toggle('on'); f.setAttribute('aria-pressed', f.classList.contains('on')); }
+});
+$$('[data-trail]').forEach(tr => {
+  const bs = $$('.btns button', tr), ps = $$('.panel', tr);
+  bs.forEach((b, i) => { b.setAttribute('aria-expanded', 'false'); b.addEventListener('click', () => {
+    const o = b.getAttribute('aria-expanded') !== 'true';
+    bs.forEach((x, j) => { x.setAttribute('aria-expanded', o && j === i); ps[j].classList.toggle('open', o && j === i); });
+  }); });
+});
+
+/* ---------- gids-wissel ---------- */
+const sec4 = $('#p04');
+function showGuide(k) {
+  const g = guides[k];
+  sec4.classList.toggle('s-orange', k === 'leo'); sec4.classList.toggle('s-pink', k === 'cleo');
+  $$('#p04 .switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === k));
+  $('#p04 h2').style.color = k === 'leo' ? '#fff' : '';
+  $('#guide').innerHTML = `<div class="pic fade"><img src="${g.img}" alt="${g.name}"></div><div class="fade"><div class="name">${g.name}</div><div class="role">${g.role} · ${g.from}</div><dl><dt>Karakter</dt><dd>${g.char}</dd><dt>Onderwerpen</dt><dd>${g.topics}</dd></dl><div class="say">${g.say}</div></div>`;
+}
+$$('#p04 .switch button').forEach(b => b.addEventListener('click', () => showGuide(b.dataset.g)));
+showGuide('leo');
+
+/* ---------- personage-iteraties ---------- */
+let ci = 0;
+const chTabs = $('#chTabs');
+chTabs.innerHTML = chars.map((c, i) => `<button role="tab" aria-selected="${!i}" data-i="${i}">${c[0]}</button>`).join('');
+function showChar(i) {
+  ci = (i + chars.length) % chars.length; const c = chars[ci];
+  $$('button', chTabs).forEach((b, j) => b.setAttribute('aria-selected', j === ci));
+  const img = $('#chImg'); img.src = c[1]; img.alt = c[2]; img.classList.remove('fade'); void img.offsetWidth; img.classList.add('fade');
+  $('#chTxt').innerHTML = `<span class="tapme"><i></i>Klik op een ronde of de afbeelding</span><div class="fade"><span class="step">${c[0]} · ${ci + 1} van ${chars.length}</span><h3>${c[2]}</h3><p>${c[3]}</p><span class="by">${c[4]}</span><div class="dots">${chars.map((_, j) => `<i class="${j === ci ? 'on' : ''}"></i>`).join('')}</div></div>`;
+}
+chTabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showChar(+b.dataset.i); });
+chTabs.addEventListener('keydown', e => { if (e.key === 'ArrowRight') showChar(ci + 1); if (e.key === 'ArrowLeft') showChar(ci - 1); });
+showChar(0);
+const lb = $('#lb');
+const openLB = (src, alt) => { $('#lbImg').src = src; $('#lbImg').alt = alt; lb.showModal(); };
+$('#chShot').addEventListener('click', () => openLB(chars[ci][1], chars[ci][2]));
+$('#chShot').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLB(chars[ci][1], chars[ci][2]); } });
+$('#lbClose').addEventListener('click', () => lb.close());
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+/* ---------- voor/na ---------- */
+const cmp = $('#cmp'), rng = $('#cmpR');
+const setX = v => cmp.style.setProperty('--x', v + '%');
+rng.addEventListener('input', () => { cmp.classList.remove('hinting'); setX(rng.value); });
+const pairs = { cover: ['assets/img/oud-cover.jpg', 'assets/img/nieuw-cover.jpg'], kleur: ['assets/img/oud-kleur.jpg', 'assets/img/nieuw-kleur.jpg'] };
+$('#baTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  $$('#baTabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+  $('#cmpA').src = pairs[b.dataset.k][0]; $('#cmpB').src = pairs[b.dataset.k][1]; });
+new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting || reduce) return; o.disconnect();
+  cmp.classList.add('hinting'); setX(22); setTimeout(() => setX(78), 900); setTimeout(() => { setX(50); rng.value = 50; }, 1800); setTimeout(() => cmp.classList.remove('hinting'), 2800);
+}), { threshold: .6 }).observe(cmp);
+
+/* ---------- chat ---------- */
+let gid = 'leo', stopped = false, busy = false;
+const log = $('#log'), asks = $('#asks');
+const ava = k => `assets/img/${k}-avatar.jpg`;
+function add(html, cls) { const d = document.createElement('div'); d.className = 'msg ' + cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
+function renderAsks() {
+  asks.innerHTML = chats[gid].map((c, i) => `<button data-i="${i}">${c[0]}</button>`).join('') + (stopped ? `<button class="test" data-reset>↺ Opnieuw beginnen</button>` : `<button class="test" data-bad>Test: stuur een scheldwoord</button>`);
+  if (stopped) $$('button:not([data-reset])', asks).forEach(b => b.disabled = true);
+}
+function greet() { add(`<img src="${ava(gid)}" alt=""><div>${gid === 'leo' ? 'Hoi, ik ben Leo van de VPRO. Waar ben je benieuwd naar?' : 'Hé! Cleo hier, van 3voor12. Zin in iets nieuws?'}</div>`, 'bot'); }
+function reply(html) {
+  busy = true; const t = add(`<img src="${ava(gid)}" alt=""><div class="typing"><i></i><i></i><i></i></div>`, 'bot');
+  setTimeout(() => { t.remove(); add(`<img src="${ava(gid)}" alt=""><div>${html}</div>`, 'bot'); busy = false; }, reduce ? 0 : 900);
+}
+asks.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || busy) return;
+  if (b.hasAttribute('data-reset')) { stopped = false; log.innerHTML = ''; greet(); renderAsks(); return; }
+  if (b.hasAttribute('data-bad')) { add('[scheldwoord]', 'me'); stopped = true; renderAsks(); setTimeout(() => add('Gesprek gestopt: vulgaire taal sluit het gesprek af.', 'sys'), reduce ? 0 : 500); return; }
+  const [q, a, s, cta] = chats[gid][+b.dataset.i];
+  add(q, 'me');
+  reply(`${a}<div><span class="src"><i></i>Bron: ${s}</span>${cta ? '<span class="cta">Kijk het programma →</span>' : ''}</div>`);
+});
+$$('.chat .tabs button').forEach(b => b.addEventListener('click', () => {
+  if (busy || b.dataset.c === gid) return; gid = b.dataset.c;
+  $$('.chat .tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  if (!stopped) { add(`Je praat nu met ${gid === 'leo' ? 'Leo' : 'Cleo'}. Het gesprek loopt door.`, 'sys'); greet(); }
+  renderAsks();
+}));
+greet(); renderAsks();
+
+/* ---------- werkwijze-filter ---------- */
+$$('.whoB button').forEach(b => b.addEventListener('click', () => {
+  $$('.whoB button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const f = $('#flow'); b.dataset.w ? f.setAttribute('data-who', b.dataset.w) : f.removeAttribute('data-who');
+}));
+
+/* ---------- emotiecurve ---------- */
+const svg = $('#ujSvg'), ujd = $('#ujd');
+let sel = 1;
+const X = i => 60 + i * 110;
+function curve() {
+  const p = uj.map((u, i) => [X(i), u[4]]);
+  let d = `M${p[0][0]},${p[0][1]}`;
+  for (let i = 0; i < p.length - 1; i++) {
+    const p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+    d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]},${p2[1]}`;
+  }
+  return d;
+}
+const low = Math.max(...uj.map(u => u[4]));
+svg.innerHTML = `<line x1="0" x2="1000" y1="40" y2="40" stroke="#0B1626" stroke-opacity=".12" stroke-dasharray="6 8"/><line x1="0" x2="1000" y1="240" y2="240" stroke="#0B1626" stroke-opacity=".12" stroke-dasharray="6 8"/>
+  <path class="cv" d="${curve()}" fill="none" stroke="#0B1626" stroke-width="4" stroke-linecap="round"/><g id="pts"></g>`;
+function drawUJ() {
+  $('#pts').innerHTML = uj.map((u, i) => `<g class="pt${u[4] === low ? ' low' : ''}${i === sel ? ' sel' : ''}" data-i="${i}" tabindex="0" role="button" aria-label="Stap ${i + 1}: ${u[1]}, ${u[2]}"><circle cx="${X(i)}" cy="${u[4]}" r="26" fill="transparent"/><circle class="dot" cx="${X(i)}" cy="${u[4]}" r="11"/><text x="${X(i)}" y="${u[4] > 180 ? u[4] + 34 : u[4] - 22}" text-anchor="middle">${String(i + 1).padStart(2, '0')}</text></g>`).join('');
+  const u = uj[sel];
+  ujd.innerHTML = `<div class="n">${String(sel + 1).padStart(2, '0')}</div><div class="fade"><h3>${u[1]} · ${u[2]}</h3><p>${u[3].replace(/&/g, '&amp;')}</p><p style="opacity:.65">Fase: ${u[0]}</p></div>`;
+}
+const pick = i => { sel = (i + uj.length) % uj.length; drawUJ(); };
+svg.addEventListener('click', e => { const g = e.target.closest('.pt'); if (g) pick(+g.dataset.i); });
+svg.addEventListener('keydown', e => { const g = e.target.closest('.pt'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(+g.dataset.i); } });
+$('#ujPrev').addEventListener('click', () => pick(sel - 1));
+$('#ujNext').addEventListener('click', () => pick(sel + 1));
+drawUJ();
+
+/* ---------- carrousel ---------- */
+const c2 = $('#car2');
+const go = dir => { const w = c2.querySelector('figure').offsetWidth + 12; c2.scrollBy({ left: dir * w, behavior: reduce ? 'auto' : 'smooth' }); };
+$('#carPrev').addEventListener('click', () => go(-1));
+$('#carNext').addEventListener('click', () => go(1));
+c2.tabIndex = 0;
+c2.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+$$('figure', c2).forEach(f => { f.style.cursor = 'zoom-in'; f.addEventListener('click', () => { const im = $('img', f); openLB(im.src, im.alt); }); });
+}
+</script>
+</body>
+</html>
